@@ -18,14 +18,15 @@ pip install opencv-python scikit-image scipy matplotlib numpy
 
 ## Quickstart
 
-You need a printer and A4 paper, a dark pen and a phone or camera. A 3D printer with a pen mounted is only needed for last step. *(If you just want to test it quickly, i've left my test.jpeg in there and your can use https://ncviewer.com/ to test the gcode if you dont have a 3D printer avaialber)*
+You need a printer and A4 paper, a dark pen and a phone or camera. A 3D printer with a pen mounted is only needed for last step. *(If you just want to test it quickly, i've left my test.jpeg and the gcode files in there and your can use https://ncviewer.com/ to test the gcode if you dont have a 3D printer avaialber)*
+The superwriter executable has to have config.toml next to it!
 
 **1. Set printer** open config.toml and configure `[printer]` with your printer specs. Leave `z_down` equal to `z_up` for now, so the pen never touches the paper.
 
 **2. Make template**
 
 ```
-python superwriter.py template
+./superwriter template (for dev: python superwriter.py template)
 ```
 
 This writes `template_page1.pdf`, `template_page2.pdf` and so on. Page 1 is a to m, page 2 is n to z. Start with those two.
@@ -37,7 +38,7 @@ This writes `template_page1.pdf`, `template_page2.pdf` and so on. Page 1 is a to
 **5. Check alignment**
 
 ```
-python superwriter.py check photo.jpg 1
+./superwriter check phot.jpg 1 (for dev: python superwriter.py check photo.jpg 1)
 ```
 
 Open `grid_check.png`. The red boxes must sit on the printed boxes, with your letters inside them. If not, retake the photo or check that you printed at actual size.
@@ -45,16 +46,22 @@ Open `grid_check.png`. The red boxes must sit on the printed boxes, with your le
 **6. Load handwriting**
 
 ```
-python superwriter.py ingest photo.jpg 1
+./superwriter ingest photo.jpg 1
+./superwriter ingest photo.jpg 2
+./superwriter status
+
+(for dev: python superwriter.py ingest photo.jpg 1
 python superwriter.py ingest photo.jpg 2     # second sheet
-python superwriter.py status
+python superwriter.py status)
 ```
 `status` lists every character learned and how many versions of each. Lines like "variant 2: empty, skipped" mean that cell had no detectable ink.
  
 **7. Write something.**
  
 ```
-python superwriter.py write "hello world"
+./superwriter write "hello world"
+
+(for dev: python superwriter.py write "hello world")
 ```
 
 You get `out.gcode` and `gcode_preview.png`. Use `\n` for a new line, `--seed 3` for a different variation, `--out name.gcode` to pick the file name. Change the size with `scale` under `[text]` in `config.toml` (`0.5` is about half size).
