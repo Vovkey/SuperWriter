@@ -6,6 +6,7 @@ from page import find_page, flatten_page
 from preprocess import make_ink_mask
 from strokes import extract_strokes
 
+USE_PRINTED_BASELINE = set("gjpqy,;()'-+=/&@%")
 
 def ingest_page(photo, page_no, cfg):
     v, paper = cfg["vision"], cfg["paper"]
@@ -17,9 +18,12 @@ def ingest_page(photo, page_no, cfg):
     if img is None:
         raise FileNotFoundError(photo)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    flat = flatten_page(gray, find_page(gray),
+    corners = find_page(gray)
+    blue = img[:, :, 0]
+    flat = flatten_page(blue, corners,
         (paper["width_mm"], paper["height_mm"]), ppm)
     ink = make_ink_mask(flat, v["blur_sigma"], v["ink_threshold"], v["close_gaps"])
+    cv2.imwrite("ink_page.png", ink)
 
     lib = {}
     for row, ch in enumerate(letters):
@@ -35,7 +39,10 @@ def ingest_page(photo, page_no, cfg):
             if not strokes:
                 print(f"  {ch!r} variant {col + 1}: empty, skipped")
                 continue
-            baseline_px = (y0 + (y1 - y0) * BASELINE_FRAC - cy0) * ppm
+            if ch in USE_PRINTED_BASELINE:
+                baseline_px = (y0 + (y1 - y0) * BASELINE_FRAC - cy0) * ppm
+            else:
+                baseline_px = None
             variants.append(normalize_glyph(strokes, ppm, baseline_px))
 
         if variants:

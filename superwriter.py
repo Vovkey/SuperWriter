@@ -3,8 +3,6 @@ import os
 
 import matplotlib
 
-from test_layout import strokes
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
@@ -62,7 +60,7 @@ def cmd_write(args, cfg):
     ax.add_patch(Rectangle((0, 0), pr["bed_x"], pr["bed_y"], fill=False, color="0.6"))
     for s in strokes:
         ax.plot(s[:, 0] + d["origin_x"], s[:, 1] + d["origin_y"], "k-", lw=1)
-        px, py = d["origin_x"], d["origin_y"]
+    px, py = d["origin_x"], d["origin_y"]
     for s in strokes:
         sx, sy = s[0, 0] + d["origin_x"], s[0, 1] + d["origin_y"]
         ax.plot([px, sx], [py, sy], "r--", lw=0.5)

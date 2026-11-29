@@ -1,8 +1,6 @@
 import json
 
 import numpy as np
-from numpy.ma.core import fabs
-from skimage.filters.edges import farid_edge
 
 
 def normalize_glyph(strokes_px, px_per_mm, baseline_px=None):

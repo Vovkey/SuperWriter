@@ -1,12 +1,19 @@
 import matplotlib
-from cv2.typing import Rect
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from layout import (BASELINE_FRAC, COLS, GUIDE, LABEL_W, MARGIN, PAGE_H,
-                    PAGE_W, PAGES, cell_box)
+from layout import (
+    BASELINE_FRAC,
+    COLS,
+    GUIDE,
+    LABEL_W,
+    MARGIN,
+    PAGE_H,
+    PAGE_W,
+    PAGES,
+    cell_box,
+)
 
 
 def main():

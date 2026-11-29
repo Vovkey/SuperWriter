@@ -9,7 +9,7 @@ LABEL_W = _t["label_w"]
 COLS = _t["cols"]
 BASELINE_FRAC = _t["baseline_frac"]
 PAGES = _t["pages"]
-GUIDE = _t["guide_gray"]
+GUIDE = _t["guide_color"]
 
 def cell_box(row, col, n_rows):
     cell_w = (PAGE_W - 2 * MARGIN - LABEL_W) / COLS

@@ -43,8 +43,15 @@ margin = 15
 label_w = 15
 cols = 3                       # variants per letter
 baseline_frac = 0.7
-guide_gray = "0.93"            # printed guide lines; lighter = safe vs ink
-pages = ["abdefghijklm", "nopqrstuvwxyz"]
+guide_color= "#8ab4f8"         # printed guide lines; lighter = safe vs ink
+pages = [
+        "abdefghijklm",
+        "nopqrstuvwxyz",
+        "ABCDEFGHIJKLM",
+        "NOPQRSTUVWXYZ",
+        "0123456789.,?",
+        "!'-:;()/+=&@%",
+]
 
 [text]
 scale = 1.0                    # multiply glyph size
