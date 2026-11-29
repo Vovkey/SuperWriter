@@ -36,7 +36,7 @@ def run(path, debug=True):
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     flat = flatten_page(gray, find_page(gray),
         (paper["width_mm"], paper["height_mm"]), v["px_per_mm"])
-    ink = make_ink_mask(flat, v["blur_sigma"], v["ink_threshold"], v["close_gapse"])
+    ink = make_ink_mask(flat, v["blur_sigma"], v["ink_threshold"], v["close_gaps"])
     strokes = extract_strokes(ink, v["spacing_px"], v["smoothing"], v["min_stroke_points"])
 
     if debug:

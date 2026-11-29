@@ -23,8 +23,11 @@ origin_x = 20                  # where the drawings (0, 0) lands on the bed
 origin_y = 20
 
 [paper]
-width_mm = 210                 # A4
-height_mm = 297
+#width_mm = 210                 # A4
+#height_mm = 297
+width_mm = 96           #temp
+height_mm = 96          #temp
+
 
 [vision]
 px_per_mm = 8                  # resulotion of the flattened page
@@ -42,3 +45,10 @@ cols = 3                       # variants per letter
 baseline_frac = 0.7
 guide_gray = "0.93"            # printed guide lines; lighter = safe vs ink
 pages = ["abdefghijklm", "nopqrstuvwxyz"]
+
+[text]
+scale = 1.0                    # multiply glyph size
+gap = 1.0                      # mm between letters
+space =  5.0                   # mm for a space
+line_height = 26.0             # mm between baselines
+jitter = 0.2                   # random baseline wobble, in mm
