@@ -1,5 +1,7 @@
 import random
+
 import numpy as np
+
 
 def layout_text(text, lib, t, seed=None):
     rng = random.Random(seed)
