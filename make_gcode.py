@@ -1,6 +1,7 @@
 import sys
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
@@ -9,6 +10,7 @@ from config import load
 from gcode import strokes_to_gcode
 from glyphs import load_library
 from layout_text import layout_text
+
 
 def main(text, out="out.gcode", seed=None):
     cfg = load()
