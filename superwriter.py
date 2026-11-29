@@ -3,6 +3,8 @@ import os
 
 import matplotlib
 
+from test_layout import strokes
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
@@ -12,6 +14,7 @@ from config import load
 from gcode import strokes_to_gcode
 from glyphs import load_library, save_library
 from layout_text import layout_text
+from ordering import order_strokes, travel_length
 
 
 def _library(cfg):
@@ -40,6 +43,9 @@ def cmd_write(args, cfg):
     lib = _library(cfg)
     strokes = layout_text(args.text.replace("\\n", "\n"), lib, cfg["text"], args.seed)
     if not strokes:
+        before = travel_length(strokes)
+        strokes = order_strokes(strokes)
+        print(f"Pen-up travel: {before:.0f} mm -> {travel_length(strokes):.0f} mm" )
         raise SystemExit("Nothing to draw. no known characters in the text")
 
     xs = [v for s in strokes for v in s[:, 0]]
@@ -56,8 +62,32 @@ def cmd_write(args, cfg):
     ax.add_patch(Rectangle((0, 0), pr["bed_x"], pr["bed_y"], fill=False, color="0.6"))
     for s in strokes:
         ax.plot(s[:, 0] + d["origin_x"], s[:, 1] + d["origin_y"], "k-", lw=1)
+        px, py = d["origin_x"], d["origin_y"]
+    for s in strokes:
+        sx, sy = s[0, 0] + d["origin_x"], s[0, 1] + d["origin_y"]
+        ax.plot([px, sx], [py, sy], "r--", lw=0.5)
+        px, py = s[-1, 0] + d["origin_x"], s[-1, 1] + d["origin_y"]
+
     ax.set_aspect("equal")
     fig.savefig("gcode_preview.png", dpi=150)
+
+def cmd_calibrate(args, cfg):
+    import copy
+
+    import numpy as np
+
+    n = args.size
+    square = np.array([[0, 0], [n, 0], [n, n], [0, n], [0, 0]], dtype=float)
+
+    air = copy.deepcopy(cfg)
+    air["pen"]["z_down"] = air["pen"]["z_up"]
+    with open("calibrate_air.gcode", "w") as f:
+        f.write(strokes_to_gcode([square], air))
+
+    with open("calibrate_square.gcode", "w") as f:
+        f.write(strokes_to_gcode([square], cfg))
+
+    print(f"Wrote calibrate_air.gcode and calibrate_square.gcode ({n} mm square)")
 
 def main():
     cfg = load()
@@ -78,6 +108,10 @@ def main():
     s.add_argument("--out", default="out.gcode")
     s.add_argument("--seed", type=int, default=None)
     s.set_defaults(fn=cmd_write)
+
+    s = sub.add_parser("calibrate")
+    s.add_argument("--size", type=float, default=40)
+    s.set_defaults(fn=cmd_calibrate)
 
     args = p.parse_args()
     args.fn(args, cfg)
