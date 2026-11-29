@@ -1,5 +1,5 @@
-from cv2.typing import Rect
 import matplotlib
+from cv2.typing import Rect
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

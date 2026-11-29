@@ -44,7 +44,7 @@ def cmd_write(args, cfg):
 
     xs = [v for s in strokes for v in s[:, 0]]
     ys = [v for s in strokes for v in s[:, 1]]
-    print(f"Drawing is {max(xs) - min(xs)} x {max(ys) - min(ys):.1f} mm")
+    print(f"Drawing is {max(xs) - min(xs):.1f} x {max(ys) - min(ys):.1f} mm")
 
     gcode = strokes_to_gcode(strokes, cfg)
     with open(args.out, "w") as f:
@@ -52,7 +52,7 @@ def cmd_write(args, cfg):
     print(f"Wrote {args.out} ({len(gcode.splitlines())} lines)")
 
     d, pr = cfg["drawing"], cfg["printer"]
-    fig, ax = plt.subplots(figsite=(8, 8))
+    fig, ax = plt.subplots(figsize=(8, 8))
     ax.add_patch(Rectangle((0, 0), pr["bed_x"], pr["bed_y"], fill=False, color="0.6"))
     for s in strokes:
         ax.plot(s[:, 0] + d["origin_x"], s[:, 1] + d["origin_y"], "k-", lw=1)
