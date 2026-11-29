@@ -16,24 +16,30 @@ def get_neighbors(sk, r, c):
                 result.append((nr, nc))
     return result
 
+def _walk(sk, start, visited):
+    path= [start]
+    visited.add(start)
+    current = start
+    while True:
+        nbrs = [p for p in get_neighbors(sk, *current) if p not in visited]
+        if not nbrs:
+            break
+        current = nbrs[0]
+        path.append(current)
+        visited.add(current)
+    return path
+
 def trace(sk, endpoints):
     visited = set()
     strokes = []
     for start in endpoints:
-        start = tuple(start)
-        if start in visited:
-            continue
-        path = [start]
-        visited.add(start)
-        current = start
-        while True:
-            nbrs = [p for p in get_neighbors(sk, *current) if p not in visited]
-            if not nbrs:
-                break
-            current = nbrs[0]
-            path.append(current)
-            visited.add(current)
-        strokes.append(path)
+        start = (int(start[0]), int(start[1]))
+        if start not in visited:
+            strokes.append(_walk(sk, start, visited))
+    for r, c in np.argwhere(sk):
+        start = (int(r), int(c))
+        if start not in visited:
+            strokes.append(_walk(sk, start, visited))
     return strokes
 
 def smooth_resample(stroke, spacing=3.0, smoothing=1.0):

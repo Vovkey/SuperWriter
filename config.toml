@@ -23,10 +23,10 @@ origin_x = 20                  # where the drawings (0, 0) lands on the bed
 origin_y = 20
 
 [paper]
-#width_mm = 210                 # A4
-#height_mm = 297
-width_mm = 96           #temp
-height_mm = 96          #temp
+width_mm = 210                 # A4
+height_mm = 297
+#width_mm = 96           #temp
+#height_mm = 96          #temp
 
 
 [vision]
@@ -52,3 +52,8 @@ gap = 1.0                      # mm between letters
 space =  5.0                   # mm for a space
 line_height = 26.0             # mm between baselines
 jitter = 0.2                   # random baseline wobble, in mm
+max_width_mm = 150
+
+[library]
+path = "glyphs.json"
+cell_inset_mm = 2.0
