@@ -1,3 +1,4 @@
+from cv2.typing import Rect
 import matplotlib
 
 matplotlib.use("Agg")
@@ -7,11 +8,10 @@ from matplotlib.patches import Rectangle
 from layout import (BASELINE_FRAC, COLS, GUIDE, LABEL_W, MARGIN, PAGE_H,
                     PAGE_W, PAGES, cell_box)
 
+
 def main():
-
     for page_no, letters in enumerate(PAGES, start=1):
-
-        fig = plt.figure(fiure=(PAGE_W / 25.4, PAGE_H / 25.4))
+        fig = plt.figure(figsize=(PAGE_W / 25.4, PAGE_H / 25.4))
         ax = fig.add_axes((0, 0, 1, 1))
         ax.set_xlim(0, PAGE_W)
         ax.set_ylim(PAGE_H, 0)
@@ -31,6 +31,7 @@ def main():
 
         fig.savefig(f"template_page{page_no}.pdf")
         plt.close(fig)
+        print(f"Wrote template_page{page_no}.pdf")
 
 if __name__ == "__main__":
     main()
