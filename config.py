@@ -34,7 +34,7 @@ def validate(cfg):
     if pen["z_down"] > pen["z_up"]:
         raise ValueError("z_down must not be above z_up")
     if pen["z_down"] == pen["z_up"]:
-        print("NOTE: z_down == z_up, so the pen never touches the paper (air run),")
+        print("NOTE: z_down == z_up, so the pen never touches the paper (air run).")
 
     for key in ("feed_draw", "feed_travel", "feed_z"):
         if pen[key] <= 0:

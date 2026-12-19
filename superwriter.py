@@ -87,6 +87,29 @@ def cmd_calibrate(args, cfg):
 
     print(f"Wrote calibrate_air.gcode and calibrate_square.gcode ({n} mm square)")
 
+def cmd_check(args, cfg):
+    import cv2
+
+    from layout import COLS, PAGES, cell_box
+    from page import find_page, flatten_page
+
+    ppm, paper = cfg["vision"]["px_per_mm"], cfg["paper"]
+    img = cv2.imread(args.photo)
+    if img is None:
+        raise SystemExit(f"Couldn't load {args.photo}")
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    flat = flatten_page(gray, find_page(gray),
+                        (paper["width_mm"], paper["height_mm"]), ppm)
+    vis = cv2.cvtColor(flat, cv2.COLOR_GRAY2BGR)
+    letters = PAGES[args.page - 1]
+    for row in range(len(letters)):
+        for col in range(COLS):
+            x0, y0, x1, y1 = cell_box(row, col, len(letters))
+            cv2.rectangle(vis, (int(x0 * ppm), int(y0 * ppm)),
+                          (int(x1 * ppm), int(y1 * ppm)), (0, 0, 255), 3)
+    cv2.imwrite("grid_check.png", vis)
+    print("Wrote grid_check.png")
+
 def main():
     cfg = load()
     p = argparse.ArgumentParser(prog="superwriter")
@@ -106,6 +129,11 @@ def main():
     s.add_argument("--out", default="out.gcode")
     s.add_argument("--seed", type=int, default=None)
     s.set_defaults(fn=cmd_write)
+
+    s = sub.add_parser("check")
+    s.add_argument("photo")
+    s.add_argument("page", type=int)
+    s.set_defaults(fn=cmd_check)
 
     s = sub.add_parser("calibrate")
     s.add_argument("--size", type=float, default=40)

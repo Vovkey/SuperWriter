@@ -1,1 +1,24 @@
+.venv/
 __pycache__/
+dist/
+dist-onedir/
+build/
+release/
+*.spec
+
+# generated output
+out.gcode
+calibrate_*.gcode
+gcode_preview.png
+grid_check.png
+ink*.png
+flat.png
+skeleton.png
+strokes*.png
+compare.png
+layout_check.png
+glyph_check.png
+template_page*.pdf
+
+# your own handwriting library
+glyphs.json
